@@ -1,0 +1,275 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #1a1a2e;
+    color: #e0e0e0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.chess {
+    width: 100%;
+    max-width: 900px;
+    padding: 20px;
+}
+
+.chess__title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #e0e0e0;
+    letter-spacing: 2px;
+}
+
+
+.chess__layout {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.chess__board-wrapper {
+    display: flex;
+    justify-content: center;
+}
+
+.chess__board {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    width: min(80vw, 520px);
+    height: min(80vw, 520px);
+    border: 3px solid #3d3d5c;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+}
+
+.chess__cell {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+}
+
+.chess__cell--light {
+    background: #b58863;
+}
+
+.chess__cell--dark {
+    background: #6d4c2a;
+}
+
+.chess__cell--selected {
+    background: #f6f669 !important;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.chess__cell--move {
+   
+}
+
+.chess__cell--move::after {
+    content: '';
+    position: absolute;
+    width: 30%;
+    height: 30%;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 50%;
+}
+
+.chess__cell--capture::after {
+    content: '';
+    position: absolute;
+    width: 90%;
+    height: 90%;
+    border: 4px solid rgba(0, 0, 0, 0.4);
+    border-radius: 50%;
+    background: transparent;
+}
+
+.chess__cell--last-move {
+    background: rgba(155, 199, 0, 0.45) !important;
+}
+
+.chess__cell--check {
+    background: radial-gradient(circle, #ff0000 0%, transparent 70%) !important;
+}
+
+
+.chess__piece {
+    font-size: min(8vw, 52px);
+    line-height: 1;
+    pointer-events: none;
+    color: transparent; 
+    position: relative;
+    transition: transform 0.1s;
+}
+
+.chess__piece:hover {
+    transform: scale(1.1);
+}
+
+.chess__side {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    min-width: 140px;
+}
+
+.chess__captured {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    min-height: 30px;
+    padding: 8px;
+    background: #16213e;
+    border-radius: 6px;
+    border: 1px solid #3d3d5c;
+}
+
+.chess__captured span {
+    font-size: 22px;
+}
+
+.chess__status {
+    text-align: center;
+    font-size: 1.1rem;
+    padding: 12px;
+    background: #16213e;
+    border-radius: 6px;
+    border: 1px solid #3d3d5c;
+    font-weight: 600;
+}
+
+.chess__status--check {
+    color: #ff4444;
+    border-color: #ff4444;
+}
+
+.chess__status--win {
+    color: #44ff44;
+    border-color: #44ff44;
+}
+
+.chess__controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.chess__button {
+    padding: 10px 16px;
+    background: #3d3d5c;
+    color: #e0e0e0;
+    border: 1px solid #5a5a7a;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.chess__button:hover {
+    background: #5a5a7a;
+    transform: translateY(-1px);
+}
+
+.chess__button:active {
+    transform: translateY(0);
+}
+
+
+.chess__modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.chess__modal-overlay--active {
+    display: flex;
+}
+
+.chess__modal {
+    background: #1a1a2e;
+    border: 2px solid #3d3d5c;
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+}
+
+.chess__piece--white {
+    color: #fff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Черные фигуры: делаем их темно-серыми с легкой обводкой для контраста */
+.chess__piece--black {
+    color: #111;
+    text-shadow: 
+        0 0 2px #fff, /* тонкая белая обводка, чтобы не сливались с темной клеткой */
+        0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.chess__modal-title {
+    font-size: 1.2rem;
+    margin-bottom: 16px;
+    color: #e0e0e0;
+}
+
+.chess__modal-pieces {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.chess__modal-piece-btn {
+    font-size: 48px;
+    background: #3d3d5c;
+    border: 2px solid #5a5a7a;
+    border-radius: 8px;
+    cursor: pointer;
+    padding: 8px 12px;
+    transition: background 0.2s, transform 0.1s;
+    line-height: 1;
+}
+
+.chess__modal-piece-btn:hover {
+    background: #5a5a7a;
+    transform: scale(1.1);
+}
+
+
+@media (max-width: 700px) {
+    .chess__layout {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .chess__side {
+        flex-direction: row;
+        width: min(80vw, 520px);
+        justify-content: space-between;
+    }
+
+    .chess__captured {
+        flex: 1;
+    }
+
+    .chess__controls {
+        flex-direction: row;
+    }
+}

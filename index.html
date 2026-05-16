@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шахматы онлайн</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="chess">
+        <h1 class="chess__title">Шахматы онлайн</h1>
+
+        <div class="chess__layout">
+            <div class="chess__side chess__side--left">
+                <div class="chess__captured chess__captured--black" id="captured-black"></div>
+            </div>
+
+            <div class="chess__board-wrapper">
+                <div class="chess__board" id="board"></div>
+            </div>
+
+            <div class="chess__side chess__side--right">
+                <div class="chess__status" id="status">Ход белых</div>
+                <div class="chess__controls">
+                    <button class="chess__button" id="btn-new">Новая игра</button>
+                    <button class="chess__button" id="btn-undo">Отменить ход</button>
+                </div>
+                <div class="chess__captured chess__captured--white" id="captured-white"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="chess__modal-overlay" id="modal-overlay">
+        <div class="chess__modal" id="promotion-modal">
+            <p class="chess__modal-title">Выберите фигуру</p>
+            <div class="chess__modal-pieces" id="promotion-pieces"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
